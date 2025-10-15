@@ -1,0 +1,8 @@
+# Pacotes para h2 serão encaminhados para a porta que o conecta (porta 3)
+table_add ipv4_forward dscp_forward.apply() 10.0.2.1/32 =>
+
+# Regras da tabela DSCP:
+# DSCP 34 (AF41 - Green) -> vai pelo CANAL ALTA (porta 1)
+table_add dscp_forward send_high_channel 34 => 1
+# DSCP 0 (BE - Red) -> vai pelo CANAL BAIXA (porta 2)
+table_add dscp_forward send_low_channel 0 => 2
